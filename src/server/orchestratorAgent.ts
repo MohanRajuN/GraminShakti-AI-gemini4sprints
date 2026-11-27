@@ -491,6 +491,41 @@ export async function runLoadOrchestratorAgent(
     break;
   }
 
+  // If all tool-loop turns returned functionCalls without final JSON text, force one tool-free synthesis turn
+  if (!finalPlanText.trim()) {
+    contents.push({
+      role: 'user',
+      parts: [
+        {
+          text: `All required engineering tool simulations are complete. Output ONLY the final JSON dispatch plan in ${langConfig.englishName} (${langConfig.nativeLabel}) with no markdown fences.`,
+        },
+      ],
+    });
+    const { response: finalResponse, durationMs: finalDurationMs } =
+      await invokeGeminiWithLogging('orchestratorAgent:final-synthesis', {
+        model,
+        contents,
+        config: {
+          systemInstruction,
+          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          responseMimeType: 'application/json',
+        },
+      });
+    finalPlanText = finalResponse.text ?? '';
+    reasoningTrace.push({
+      id: `${runId}-trace-${traceCounter}`,
+      stepIndex: traceCounter,
+      timestamp: new Date().toISOString(),
+      stage: 'FINAL_DISPATCH',
+      title: `Synthesized vernacular dispatch plan (${langConfig.englishName})`,
+      model,
+      durationMs: finalDurationMs,
+      inputPayload: { language: req.language, synthesisFallbackTurn: true },
+      outputPayload: { responseLengthChars: finalPlanText.length },
+    });
+    traceCounter += 1;
+  }
+
   // Ensure all 3 deterministic engineering models are populated for UI charts
   if (!tariffSolarResult) {
     tariffSolarResult = evaluateTariffAndSolarWindow({

@@ -142,3 +142,22 @@ export function sanitizeSupportedLanguage(value: unknown): SupportedLanguage {
   }
   return 'en';
 }
+
+/**
+ * Checks whether a server-side `GEMINI_API_KEY` value is present and not a
+ * known placeholder string.
+ *
+ * @param rawKey - Candidate key value from `process.env.GEMINI_API_KEY`.
+ * @returns `true` if a non-empty, non-placeholder key is present.
+ */
+export function isGeminiKeyConfigured(rawKey: string | undefined): boolean {
+  if (!rawKey) return false;
+  const trimmed = rawKey.trim();
+  if (!trimmed) return false;
+  return (
+    trimmed !== 'MY_GEMINI_API_KEY' &&
+    trimmed !== 'YOUR_GEMINI_API_KEY' &&
+    trimmed !== 'REPLACE_WITH_GEMINI_API_KEY'
+  );
+}
+

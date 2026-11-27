@@ -51,10 +51,12 @@ async function postJson<T>(url: string, body: Record<string, unknown>): Promise<
 
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const message =
-      typeof payload?.error === 'string'
-        ? payload.error
+    const fallbackMessage =
+      response.status === 403
+        ? `Request to ${url} failed with HTTP 403 (Gemini API authorization failed). Please verify GEMINI_API_KEY in Settings > Secrets.`
         : `Request to ${url} failed with HTTP ${response.status}.`;
+    const message =
+      typeof payload?.error === 'string' ? payload.error : fallbackMessage;
     throw new Error(message);
   }
 

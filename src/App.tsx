@@ -706,6 +706,25 @@ export default function App() {
 
       {activeTab === 'twin3d' ? (
         <main className="flex-1 w-full relative">
+          {apiError && (
+            <div
+              role="alert"
+              className="absolute top-3 left-3 sm:top-4 sm:left-4 z-30 max-w-md flex items-start justify-between gap-3 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-950 shadow-lg"
+            >
+              <div className="flex items-start gap-2 text-xs sm:text-sm">
+                <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-red-700" aria-hidden="true" />
+                <span>{apiError}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setApiError('')}
+                aria-label="Dismiss error banner"
+                className="p-1 text-red-700 hover:text-red-950 cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
           <div
             role="group"
             aria-label={copy.commandCenter.languageLabel}

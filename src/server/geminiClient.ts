@@ -26,6 +26,7 @@ import {
 } from '@google/genai';
 import { APP_CONFIG } from '../config/appConfig';
 import { logFunctionCall, logGenAiCall } from '../utils/logger';
+import { isGeminiKeyConfigured } from '../utils/serverConfig';
 
 const cachedClients: Partial<Record<string, GoogleGenAI>> = {};
 
@@ -44,12 +45,13 @@ export function getGeminiClient(apiVersion?: 'v1' | 'v1beta'): GoogleGenAI {
     hasCachedClient: Boolean(cachedClients[cacheKey]),
   });
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+  const rawKey = process.env.GEMINI_API_KEY;
+  if (!isGeminiKeyConfigured(rawKey)) {
     throw new Error(
       'GEMINI_API_KEY is not configured on the server. Please check the Settings > Secrets panel.'
     );
   }
+  const apiKey = rawKey!.trim();
 
   if (!cachedClients[cacheKey]) {
     cachedClients[cacheKey] = new GoogleGenAI({
@@ -187,9 +189,16 @@ export function parseGeminiJson<T>(rawText: string | undefined): T {
  */
 export function formatGeminiApiError(error: unknown): { status: number; message: string } {
   const raw = error instanceof Error ? error.message : String(error);
+  if (raw.includes('GEMINI_API_KEY is not configured')) {
+    return {
+      status: 400,
+      message:
+        'GEMINI_API_KEY is not configured on the server. Please add your Gemini API key in Settings > Secrets.',
+    };
+  }
   if (raw.includes('API_KEY_INVALID') || raw.includes('PERMISSION_DENIED') || raw.includes('GEMINI_API_KEY')) {
     return {
-      status: 403,
+      status: 400,
       message:
         'Gemini API authorization failed. Please verify the API key in Settings > Secrets.',
     };

@@ -16,6 +16,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  isGeminiKeyConfigured,
   parseValidPort,
   readCliFlag,
   resolveServerRuntimeConfig,
@@ -91,4 +92,14 @@ test('sanitizeSupportedLanguage defaults unsupported values to English', () => {
   assert.equal(sanitizeSupportedLanguage('mr'), 'mr');
   assert.equal(sanitizeSupportedLanguage('fr'), 'en');
   assert.equal(sanitizeSupportedLanguage(undefined), 'en');
+});
+
+test('isGeminiKeyConfigured rejects missing, blank, and placeholder values', () => {
+  assert.equal(isGeminiKeyConfigured(undefined), false);
+  assert.equal(isGeminiKeyConfigured(''), false);
+  assert.equal(isGeminiKeyConfigured('   '), false);
+  assert.equal(isGeminiKeyConfigured('MY_GEMINI_API_KEY'), false);
+  assert.equal(isGeminiKeyConfigured('YOUR_GEMINI_API_KEY'), false);
+  assert.equal(isGeminiKeyConfigured('REPLACE_WITH_GEMINI_API_KEY'), false);
+  assert.equal(isGeminiKeyConfigured('AIzaSyExampleConfiguredKey123'), true);
 });

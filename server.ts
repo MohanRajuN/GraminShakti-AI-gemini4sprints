@@ -42,6 +42,7 @@ import type {
 } from './src/types/graminshakti';
 import { logFunctionCall } from './src/utils/logger';
 import {
+  isGeminiKeyConfigured,
   resolveServerRuntimeConfig,
   sanitizeSupportedLanguage,
 } from './src/utils/serverConfig';
@@ -192,10 +193,7 @@ async function startServer(): Promise<void> {
       status: 'ok',
       app: APP_CONFIG.appName,
       models: APP_CONFIG.models,
-      geminiKeyConfigured: Boolean(
-        process.env.GEMINI_API_KEY &&
-          process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY'
-      ),
+      geminiKeyConfigured: isGeminiKeyConfigured(process.env.GEMINI_API_KEY),
       timestamp: new Date().toISOString(),
     });
   });
