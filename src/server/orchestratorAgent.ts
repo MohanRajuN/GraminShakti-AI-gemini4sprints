@@ -25,13 +25,13 @@
  */
 
 import {
-  Content,
-  FunctionDeclaration,
-  Part,
+  type Content,
+  type FunctionDeclaration,
+  type Part,
   ThinkingLevel,
   Type,
 } from '@google/genai';
-import { APP_CONFIG } from '../config/appConfig';
+import { APP_CONFIG } from '../config/appConfig.ts';
 import type {
   AgentOrchestrationResult,
   CropId,
@@ -43,15 +43,15 @@ import type {
   TariffSolarWindowResult,
   TelemetrySnapshot,
   ThermalDecayResult,
-} from '../types/graminshakti';
-import { logFunctionCall } from '../utils/logger';
+} from '../types/graminshakti.ts';
+import { logFunctionCall } from '../utils/logger.ts';
 import {
   evaluateTariffAndSolarWindow,
   generateLoadSheddingSchedule,
-} from '../utils/solarTariffModel';
-import { computeThermalDecayAndSpoilage } from '../utils/thermalSpoilageModel';
-import { runCalibratedDecisionGate } from './decisionGateService';
-import { invokeGeminiWithLogging, parseGeminiJson } from './geminiClient';
+} from '../utils/solarTariffModel.ts';
+import { computeThermalDecayAndSpoilage } from '../utils/thermalSpoilageModel.ts';
+import { runCalibratedDecisionGate } from './decisionGateService.ts';
+import { invokeGeminiWithLogging, parseGeminiJson } from './geminiClient.ts';
 
 export interface OrchestrateAgentRequest {
   telemetry: TelemetrySnapshot;

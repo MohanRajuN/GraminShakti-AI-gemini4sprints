@@ -17,15 +17,15 @@
  * ============================================================================
  */
 
-import { APP_CONFIG } from '../config/appConfig';
+import { APP_CONFIG } from '../config/appConfig.ts';
 import type {
   HourlyEnergyPoint,
   LoadScheduleResult,
   LoadSlotDecision,
   TariffSolarWindowResult,
-} from '../types/graminshakti';
-import { logFunctionCall } from './logger';
-import { formatHourLabel } from './thermalSpoilageModel';
+} from '../types/graminshakti.ts';
+import { logFunctionCall } from './logger.ts';
+import { formatHourLabel } from './thermalSpoilageModel.ts';
 
 export interface TariffSolarInput {
   batterySocPct: number;

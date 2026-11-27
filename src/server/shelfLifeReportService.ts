@@ -21,7 +21,7 @@
  */
 
 import { ThinkingLevel, Type } from '@google/genai';
-import { APP_CONFIG } from '../config/appConfig';
+import { APP_CONFIG } from '../config/appConfig.ts';
 import type {
   GroundedAdvisoryResult,
   ShelfLifeAiAdvisoryResult,
@@ -29,16 +29,16 @@ import type {
   ShelfLifeSuggestionCategory,
   SupportedLanguage,
   TelemetrySnapshot,
-} from '../types/graminshakti';
-import { computeBatteryDegradationForecast } from '../utils/batteryDegradationModel';
-import { computeCropShelfLifeParameters } from '../utils/cropShelfLifeAdvisor';
-import { logFunctionCall } from '../utils/logger';
+} from '../types/graminshakti.ts';
+import { computeBatteryDegradationForecast } from '../utils/batteryDegradationModel.ts';
+import { computeCropShelfLifeParameters } from '../utils/cropShelfLifeAdvisor.ts';
+import { logFunctionCall } from '../utils/logger.ts';
 import {
   evaluateTariffAndSolarWindow,
   generateLoadSheddingSchedule,
-} from '../utils/solarTariffModel';
-import { computeThermalDecayAndSpoilage } from '../utils/thermalSpoilageModel';
-import { invokeGeminiWithLogging, parseGeminiJson } from './geminiClient';
+} from '../utils/solarTariffModel.ts';
+import { computeThermalDecayAndSpoilage } from '../utils/thermalSpoilageModel.ts';
+import { invokeGeminiWithLogging, parseGeminiJson } from './geminiClient.ts';
 
 interface RawGeminiShelfLifePayload {
   executiveGuidance?: string;

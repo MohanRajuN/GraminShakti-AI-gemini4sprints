@@ -24,7 +24,7 @@ import type {
   FpoScenarioPreset,
   SampleFieldPhotoSpec,
   SupportedLanguage,
-} from '../types/graminshakti';
+} from '../types/graminshakti.ts';
 
 export interface CropThermalConfig {
   id: CropId;

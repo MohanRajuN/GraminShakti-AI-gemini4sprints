@@ -21,15 +21,15 @@
  * ============================================================================
  */
 
-import { APP_CONFIG } from '../config/appConfig';
+import { APP_CONFIG } from '../config/appConfig.ts';
 import type {
   CropShelfLifeParameterRow,
   TariffSolarWindowResult,
   TelemetrySnapshot,
   ThermalDecayResult,
-} from '../types/graminshakti';
-import { logFunctionCall } from './logger';
-import { formatHourLabel } from './thermalSpoilageModel';
+} from '../types/graminshakti.ts';
+import { logFunctionCall } from './logger.ts';
+import { formatHourLabel } from './thermalSpoilageModel.ts';
 
 export interface CropShelfLifeExtensionPlan {
   cropNameEn: string;

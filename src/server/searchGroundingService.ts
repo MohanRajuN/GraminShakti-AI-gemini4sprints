@@ -21,15 +21,15 @@
  */
 
 import { ThinkingLevel } from '@google/genai';
-import { APP_CONFIG } from '../config/appConfig';
+import { APP_CONFIG } from '../config/appConfig.ts';
 import type {
   GroundedAdvisoryResult,
   GroundingSource,
   SupportedLanguage,
   TelemetrySnapshot,
-} from '../types/graminshakti';
-import { logFunctionCall } from '../utils/logger';
-import { invokeGeminiWithLogging } from './geminiClient';
+} from '../types/graminshakti.ts';
+import { logFunctionCall } from '../utils/logger.ts';
+import { invokeGeminiWithLogging } from './geminiClient.ts';
 
 /**
  * Extracts deduplicated clickable web citations (`title`, `uri`) from a

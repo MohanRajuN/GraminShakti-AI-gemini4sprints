@@ -20,7 +20,7 @@
  */
 
 import { ThinkingLevel } from '@google/genai';
-import { APP_CONFIG } from '../config/appConfig';
+import { APP_CONFIG } from '../config/appConfig.ts';
 import type {
   ChatApiResponse,
   ChatModelChoice,
@@ -28,11 +28,11 @@ import type {
   LoadScheduleResult,
   SupportedLanguage,
   TelemetrySnapshot,
-} from '../types/graminshakti';
-import { formatDecisionRouteLabel } from '../utils/decisionGatePolicy';
-import { logFunctionCall, logGenAiCall } from '../utils/logger';
-import { getGeminiClient } from './geminiClient';
-import { extractWebGroundingSources } from './searchGroundingService';
+} from '../types/graminshakti.ts';
+import { formatDecisionRouteLabel } from '../utils/decisionGatePolicy.ts';
+import { logFunctionCall, logGenAiCall } from '../utils/logger.ts';
+import { getGeminiClient } from './geminiClient.ts';
+import { extractWebGroundingSources } from './searchGroundingService.ts';
 
 export interface ChatRequestPayload {
   message: string;

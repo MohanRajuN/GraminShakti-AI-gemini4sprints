@@ -20,13 +20,13 @@
  */
 
 import {
-  GenerateContentParameters,
-  GenerateContentResponse,
+  type GenerateContentParameters,
+  type GenerateContentResponse,
   GoogleGenAI,
 } from '@google/genai';
-import { APP_CONFIG } from '../config/appConfig';
-import { logFunctionCall, logGenAiCall } from '../utils/logger';
-import { isGeminiKeyConfigured } from '../utils/serverConfig';
+import { APP_CONFIG } from '../config/appConfig.ts';
+import { logFunctionCall, logGenAiCall } from '../utils/logger.ts';
+import { isGeminiKeyConfigured } from '../utils/serverConfig.ts';
 
 const cachedClients: Partial<Record<string, GoogleGenAI>> = {};
 

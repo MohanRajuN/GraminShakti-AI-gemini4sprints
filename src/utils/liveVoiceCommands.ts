@@ -24,15 +24,15 @@
  * ============================================================================
  */
 
-import { APP_CONFIG } from '../config/appConfig';
+import { APP_CONFIG } from '../config/appConfig.ts';
 import type {
   CropId,
   LiveVoiceCommandName,
   SupportedLanguage,
   TelemetrySnapshot,
   WorkspaceTab,
-} from '../types/graminshakti';
-import { logFunctionCall } from './logger';
+} from '../types/graminshakti.ts';
+import { logFunctionCall } from './logger.ts';
 
 export interface SanitizedVoiceCommand {
   name: LiveVoiceCommandName;

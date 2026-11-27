@@ -20,15 +20,15 @@
  * ============================================================================
  */
 
-import { Part, ThinkingLevel, Type } from '@google/genai';
-import { APP_CONFIG } from '../config/appConfig';
+import { type Part, ThinkingLevel, Type } from '@google/genai';
+import { APP_CONFIG } from '../config/appConfig.ts';
 import type {
   CropId,
   ExtractedTelemetryResult,
   VoiceTranscriptionResult,
-} from '../types/graminshakti';
-import { logFunctionCall } from '../utils/logger';
-import { invokeGeminiWithLogging, parseGeminiJson } from './geminiClient';
+} from '../types/graminshakti.ts';
+import { logFunctionCall } from '../utils/logger.ts';
+import { invokeGeminiWithLogging, parseGeminiJson } from './geminiClient.ts';
 
 export interface IntakeExtractionRequest {
   imageDataUrl?: string;

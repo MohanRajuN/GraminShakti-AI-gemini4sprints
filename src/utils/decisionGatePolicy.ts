@@ -15,9 +15,9 @@
  * ============================================================================
  */
 
-import { APP_CONFIG } from '../config/appConfig';
-import type { DecisionGateResult, DecisionRouteKey } from '../types/graminshakti';
-import { logFunctionCall } from './logger';
+import { APP_CONFIG } from '../config/appConfig.ts';
+import type { DecisionGateResult, DecisionRouteKey } from '../types/graminshakti.ts';
+import { logFunctionCall } from './logger.ts';
 
 export interface RawDecisionGateInputs {
   modelUsed: string;

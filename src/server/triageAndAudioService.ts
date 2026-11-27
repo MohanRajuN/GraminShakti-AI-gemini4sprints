@@ -19,16 +19,16 @@
  */
 
 import { Type } from '@google/genai';
-import { APP_CONFIG } from '../config/appConfig';
+import { APP_CONFIG } from '../config/appConfig.ts';
 import type {
   AudioBriefingResult,
   RiskSeverity,
   SupportedLanguage,
   TelemetrySnapshot,
   TelemetryTriageResult,
-} from '../types/graminshakti';
-import { logFunctionCall } from '../utils/logger';
-import { invokeGeminiWithLogging, parseGeminiJson } from './geminiClient';
+} from '../types/graminshakti.ts';
+import { logFunctionCall } from '../utils/logger.ts';
+import { invokeGeminiWithLogging, parseGeminiJson } from './geminiClient.ts';
 
 interface RawTriageJson {
   severity: RiskSeverity;

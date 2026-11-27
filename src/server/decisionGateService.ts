@@ -21,15 +21,15 @@
  * ============================================================================
  */
 
-import { APP_CONFIG } from '../config/appConfig';
+import { APP_CONFIG } from '../config/appConfig.ts';
 import type {
   DecisionGateResult,
   TelemetrySnapshot,
-} from '../types/graminshakti';
-import { evaluateDecisionGatePolicy } from '../utils/decisionGatePolicy';
-import { logFunctionCall, logGenAiCall } from '../utils/logger';
-import { getGeminiClient } from './geminiClient';
-import { parseDataUrlToInlineData } from './intakeService';
+} from '../types/graminshakti.ts';
+import { evaluateDecisionGatePolicy } from '../utils/decisionGatePolicy.ts';
+import { logFunctionCall, logGenAiCall } from '../utils/logger.ts';
+import { getGeminiClient } from './geminiClient.ts';
+import { parseDataUrlToInlineData } from './intakeService.ts';
 
 export interface DecisionGateRequest {
   telemetry: TelemetrySnapshot;

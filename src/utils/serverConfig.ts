@@ -20,9 +20,9 @@
  * ============================================================================
  */
 
-import { APP_CONFIG } from '../config/appConfig';
-import type { SupportedLanguage } from '../types/graminshakti';
-import { logFunctionCall } from './logger';
+import { APP_CONFIG } from '../config/appConfig.ts';
+import type { SupportedLanguage } from '../types/graminshakti.ts';
+import { logFunctionCall } from './logger.ts';
 
 export interface ServerRuntimeConfig {
   port: number;

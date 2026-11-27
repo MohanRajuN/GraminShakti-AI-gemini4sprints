@@ -27,14 +27,14 @@ import {
 } from '@google/genai';
 import type http from 'node:http';
 import { WebSocket, WebSocketServer } from 'ws';
-import { APP_CONFIG } from '../config/appConfig';
-import type { SupportedLanguage, TelemetrySnapshot } from '../types/graminshakti';
+import { APP_CONFIG } from '../config/appConfig.ts';
+import type { SupportedLanguage, TelemetrySnapshot } from '../types/graminshakti.ts';
 import {
   buildLiveAdvisorSystemInstruction,
   sanitizeLiveVoiceCommand,
-} from '../utils/liveVoiceCommands';
-import { logFunctionCall, logGenAiCall } from '../utils/logger';
-import { formatGeminiApiError, getGeminiClient } from './geminiClient';
+} from '../utils/liveVoiceCommands.ts';
+import { logFunctionCall, logGenAiCall } from '../utils/logger.ts';
+import { formatGeminiApiError, getGeminiClient } from './geminiClient.ts';
 
 const LIVE_VOICE_TOOLS: FunctionDeclaration[] = [
   {

@@ -31,7 +31,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APP_CONFIG } from './src/config/appConfig';
+import { APP_CONFIG } from './src/config/appConfig.ts';
 import type {
   ChatModelChoice,
   CropId,
@@ -39,29 +39,29 @@ import type {
   GroundedAdvisoryResult,
   LoadScheduleResult,
   TelemetrySnapshot,
-} from './src/types/graminshakti';
-import { logFunctionCall } from './src/utils/logger';
+} from './src/types/graminshakti.ts';
+import { logFunctionCall } from './src/utils/logger.ts';
 import {
   isGeminiKeyConfigured,
   resolveServerRuntimeConfig,
   sanitizeSupportedLanguage,
-} from './src/utils/serverConfig';
+} from './src/utils/serverConfig.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 interface BackendServicesBundle {
-  runFpoAdvisorChatTurn: typeof import('./src/server/chatService').runFpoAdvisorChatTurn;
-  runCalibratedDecisionGate: typeof import('./src/server/decisionGateService').runCalibratedDecisionGate;
-  formatGeminiApiError: typeof import('./src/server/geminiClient').formatGeminiApiError;
-  attachLiveAdvisorWebSocketServer: typeof import('./src/server/liveAdvisorService').attachLiveAdvisorWebSocketServer;
-  extractTelemetryFromIntake: typeof import('./src/server/intakeService').extractTelemetryFromIntake;
-  transcribeOperatorVoice: typeof import('./src/server/intakeService').transcribeOperatorVoice;
-  runLoadOrchestratorAgent: typeof import('./src/server/orchestratorAgent').runLoadOrchestratorAgent;
-  fetchGroundedMandiAdvisory: typeof import('./src/server/searchGroundingService').fetchGroundedMandiAdvisory;
-  generateShelfLifeAiSuggestions: typeof import('./src/server/shelfLifeReportService').generateShelfLifeAiSuggestions;
-  synthesizeVernacularBriefing: typeof import('./src/server/triageAndAudioService').synthesizeVernacularBriefing;
-  triageTelemetryUpdate: typeof import('./src/server/triageAndAudioService').triageTelemetryUpdate;
+  runFpoAdvisorChatTurn: typeof import('./src/server/chatService.ts').runFpoAdvisorChatTurn;
+  runCalibratedDecisionGate: typeof import('./src/server/decisionGateService.ts').runCalibratedDecisionGate;
+  formatGeminiApiError: typeof import('./src/server/geminiClient.ts').formatGeminiApiError;
+  attachLiveAdvisorWebSocketServer: typeof import('./src/server/liveAdvisorService.ts').attachLiveAdvisorWebSocketServer;
+  extractTelemetryFromIntake: typeof import('./src/server/intakeService.ts').extractTelemetryFromIntake;
+  transcribeOperatorVoice: typeof import('./src/server/intakeService.ts').transcribeOperatorVoice;
+  runLoadOrchestratorAgent: typeof import('./src/server/orchestratorAgent.ts').runLoadOrchestratorAgent;
+  fetchGroundedMandiAdvisory: typeof import('./src/server/searchGroundingService.ts').fetchGroundedMandiAdvisory;
+  generateShelfLifeAiSuggestions: typeof import('./src/server/shelfLifeReportService.ts').generateShelfLifeAiSuggestions;
+  synthesizeVernacularBriefing: typeof import('./src/server/triageAndAudioService.ts').synthesizeVernacularBriefing;
+  triageTelemetryUpdate: typeof import('./src/server/triageAndAudioService.ts').triageTelemetryUpdate;
 }
 
 let cachedServicesPromise: Promise<BackendServicesBundle> | null = null;
@@ -76,15 +76,15 @@ function loadBackendServices(): Promise<BackendServicesBundle> {
   if (!cachedServicesPromise) {
     logFunctionCall('loadBackendServices.start', {});
     cachedServicesPromise = Promise.all([
-      import('./src/server/chatService'),
-      import('./src/server/decisionGateService'),
-      import('./src/server/geminiClient'),
-      import('./src/server/liveAdvisorService'),
-      import('./src/server/intakeService'),
-      import('./src/server/orchestratorAgent'),
-      import('./src/server/searchGroundingService'),
-      import('./src/server/shelfLifeReportService'),
-      import('./src/server/triageAndAudioService'),
+      import('./src/server/chatService.ts'),
+      import('./src/server/decisionGateService.ts'),
+      import('./src/server/geminiClient.ts'),
+      import('./src/server/liveAdvisorService.ts'),
+      import('./src/server/intakeService.ts'),
+      import('./src/server/orchestratorAgent.ts'),
+      import('./src/server/searchGroundingService.ts'),
+      import('./src/server/shelfLifeReportService.ts'),
+      import('./src/server/triageAndAudioService.ts'),
     ]).then(
       ([
         chatMod,

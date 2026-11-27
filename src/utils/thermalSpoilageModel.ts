@@ -18,14 +18,14 @@
  * ============================================================================
  */
 
-import { APP_CONFIG } from '../config/appConfig';
+import { APP_CONFIG } from '../config/appConfig.ts';
 import type {
   CropId,
   HourlyThermalPoint,
   RiskSeverity,
   ThermalDecayResult,
-} from '../types/graminshakti';
-import { logFunctionCall } from './logger';
+} from '../types/graminshakti.ts';
+import { logFunctionCall } from './logger.ts';
 
 export interface ThermalDecayInput {
   cropType: CropId;

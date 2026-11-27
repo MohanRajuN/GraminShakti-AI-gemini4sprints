@@ -596,7 +596,12 @@ export function MandiMapView({ telemetry, language }: MandiMapViewProps) {
     fetchMapsConfig()
       .then((cfg) => {
         if (!active) return;
-        setMapsKey(cfg.apiKey);
+        const clientEnvKey =
+          typeof import.meta.env.VITE_GOOGLE_MAPS_API_KEY === 'string' &&
+          import.meta.env.VITE_GOOGLE_MAPS_API_KEY !== 'MY_GOOGLE_MAPS_API_KEY'
+            ? import.meta.env.VITE_GOOGLE_MAPS_API_KEY.trim()
+            : '';
+        setMapsKey(cfg.apiKey || clientEnvKey);
       })
       .finally(() => {
         if (active) setIsLoadingConfig(false);
