@@ -1,0 +1,6 @@
+{
+  "name": "GraminShakti AI",
+  "description": "Vernacular Rural Micro-Grid & Cold-Chain Load Orchestrator powered by live multimodal Gemini API tool-calling and vernacular audio briefings.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
